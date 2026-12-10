@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+# Médiathèque
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application de gestion de médiathèque développée avec React 19, TypeScript, Vite, React Router v7, TanStack Query, Zustand, React Hook Form, Zod et Tailwind CSS / shadcn/ui.
 
-Currently, two official plugins are available:
+## Installation et démarrage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Jesy1711/TP_final_ReactJs.git
+cd TP_final_ReactJs
+npm install
+npm run db:reset
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Lancer l'API et le serveur de développement dans deux terminaux :
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Terminal 1 (API sur le port 3001)
+npm run api
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Terminal 2 (Front sur le port 5173)
+npm run dev
+```
 
+Application accessible sur `http://localhost:5173`.
+
+## Comptes de test
+
+| E-mail | Mot de passe | Rôle |
+| :--- | :--- | :--- |
+| `lea@mediatheque.fr` | `lea` | Lectrice (3 emprunts en cours) |
+| `tom@mediatheque.fr` | `tom` | Lecteur (2 emprunts en cours) |
+| `admin@mediatheque.fr` | `admin` | Administratrice (accès à `/admin`) |
+
+## Scripts
+
+- `npm run dev` : serveur de développement Vite
+- `npm run api` : API locale `json-server`
+- `npm run db:reset` : réinitialise `db.json` depuis `db.seed.json`
+- `npm run typecheck` : vérification TypeScript
+- `npm run lint` : vérification linter
+- `npm run build` : build de production
+
+## Structure
+
+```text
+src/
+├── app/       # Routeur, QueryClient, layout global
+├── features/  # auth, books, loans, theme
+├── shared/    # Client HTTP, utilitaires, composants UI
+└── main.tsx   # Point d'entrée
 ```
